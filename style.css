@@ -1,0 +1,208 @@
+/* Mengimpor font Inter */
+@import url('https://rsms.me/inter/inter.css');
+html { font-family: 'Inter', sans-serif; }
+@supports (font-variation-settings: normal) {
+    html { font-family: 'Inter var', sans-serif; }
+}
+
+/* Kelas khusus untuk font Arab */
+.font-arabic {
+    font-family: 'Noto Naskh Arabic', serif;
+}
+
+/* --- Style Progress Bar --- */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none; 
+    width: 100%;
+    height: 6px; 
+    background: #4a4a4a; /* bg-neutral-700 */
+    outline: none;
+    opacity: 0.8;
+    transition: opacity .2s;
+    border-radius: 3px;
+}
+
+input[type="range"]:hover {
+    opacity: 1;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px; 
+    border-radius: 50%;
+    background: #1DB954; /* Spotify Green */
+    cursor: pointer;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+    margin-top: -3px;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #1DB954;
+    cursor: pointer;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Custom Scrollbar --- */
+.playlist-scrollable::-webkit-scrollbar {
+    width: 8px;
+}
+
+.playlist-scrollable::-webkit-scrollbar-track {
+    background: #191919; /* bg-neutral-900 */
+    border-radius: 10px;
+}
+
+.playlist-scrollable::-webkit-scrollbar-thumb {
+    background: #404040; /* bg-neutral-700 */
+    border-radius: 10px;
+}
+
+.playlist-scrollable::-webkit-scrollbar-thumb:hover {
+    background: #525252; /* bg-neutral-600 */
+}
+
+/* --- Style Modal --- */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    opacity: 0; 
+    transition: opacity 0.3s ease-in-out; 
+}
+
+.modal.modal-visible {
+    display: flex;
+    opacity: 1; 
+}
+
+.loading-modal-content {
+    background-color: transparent; 
+    box-shadow: none; 
+    padding: 10px; 
+    text-align: center;
+    color: white;
+}
+
+/* --- Loader --- */
+.loader {
+    height: 4px;
+    width: 130px;
+    --c:no-repeat linear-gradient(#1ED760 0 0);
+    background: var(--c),var(--c),#b8fcd2;
+    background-size: 60% 100%;
+    animation: l16 3s infinite;
+    margin: 0 auto; 
+}
+@keyframes l16 {
+    0%    {background-position:-150% 0,-150% 0}
+    66%   {background-position: 250% 0,-150% 0}
+    100% {background-position: 250% 0, 250% 0}
+}
+
+/* --- Style Surah Aktif --- */
+.active-surah {
+    background-color: #1DB954;
+}
+.active-surah .text-neutral-400 {
+    color: #d1fae5;
+}
+.active-surah .font-arabic {
+    color: white;
+}
+.active-surah .surah-verse-count {
+    color: #d1fae5;
+}
+.active-surah .text-neutral-500 {
+    color: #d1fae5;
+}
+
+/* --- PERUBAHAN: Style Nomor Surah saat Aktif --- */
+.active-surah .surah-number-box {
+    background-color: #3a3a3a;
+}
+.active-surah .surah-number {
+    color: #1DB954 !important; /* Angka jadi hijau */
+}
+
+/* --- Style Modal Ayat & Antrean --- */
+#ayat-modal .modal-content-container, #queue-modal .modal-content-container {
+     background-color: transparent;
+     color: #e0e0e0;
+}
+
+/* --- TOMBOL ANTREAN BARU --- */
+.playlist-menu-toggle-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: #a0a0a0; /* neutral-400 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    opacity: 0.5;
+    transition: opacity 0.2s, background-color 0.2s, color 0.2s;
+    z-index: 5;
+    cursor: pointer;
+    margin-left: 8px;
+}
+.playlist-item:hover .playlist-menu-toggle-btn {
+    opacity: 1;
+}
+.playlist-menu-toggle-btn:hover {
+    background-color: rgba(0,0,0,0.6);
+    color: #ffffff;
+}
+
+/* Context Menu */
+#playlist-context-menu button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 14px;
+}
+#playlist-context-menu button:hover {
+    background-color: #3a3a3a; /* neutral-700 */
+}
+
+/* Tombol Hapus (X) di modal antrean */
+.remove-from-queue-btn {
+    background: none;
+    border: none;
+    color: #a0a0a0;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px 8px;
+    margin-left: 12px;
+    border-radius: 50%;
+}
+.remove-from-queue-btn:hover {
+    color: #ffffff;
+    background-color: #3a3a3a;
+}
+
+/* --- STYLE PLAYBAR HIDE/SHOW --- */
+#player-bar {
+    transition: transform 0.3s ease-in-out;
+}
+.playbar-hidden {
+    transform: translateY(100%);
+}
